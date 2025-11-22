@@ -1,0 +1,91 @@
+:root {
+  --primary-orange: hsl(25, 97%, 53%);
+  --white: hsl(0, 100%, 100%);
+  --grey-500: hsl(217, 12%, 63%);
+  --grey-800: hsl(213, 19%, 25%);
+  --grey-900: hsl(213, 19%, 18%);
+  --grey-950: hsl(216, 12%, 8%);
+
+  --body-text: 1rem;
+  --heading-text: 2rem;
+  --body-font: "Overpass", sans-serif;
+}
+
+body {
+  color: var(--grey-500);
+  font-size: var(--body-text);
+  background-color: var(--grey-950);
+  line-height: 1.3rem;
+  font-family: var(--body-font);
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+
+}
+
+.rating-ui {
+  background-color: var(--grey-900);
+  width: 320px;
+  border-radius: 25px;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.heading {
+  color: var(--white);
+  font-size: var(--heading-text);
+  letter-spacing: 0.05rem;
+  padding-bottom: 0.8rem;
+  padding-top: 2rem;
+}
+
+.btns-wrapper {
+  --btn-size: 0.8rem;
+  
+  display: flex;
+  justify-content: space-between;
+  padding: 1.2rem 0;
+}
+
+button {
+  background-color: var(--primary-orange);
+  border: none;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  width: 100%;
+  padding: 0.5rem;
+  color: var(--grey-950);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.feedback {
+  background-color: var(--grey-900);
+  color: var(--primary-orange)
+}
+
+.rating-btn {
+  font-size: var(--btn-size);
+  color: var(--white);
+  background: var(--grey-800);
+  border-radius: 9999px;
+  cursor: pointer;
+  padding: 0.5rem;
+  height: 1.5rem;
+  width: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+}
+
+.rating-btn:focus,
+.rating-btn.is-active {
+ /* todo */
+}

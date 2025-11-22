@@ -1,0 +1,63 @@
+import { useState } from "react";
+import RatingBtn from "./RatingBtn";
+import SubmitBtn from "./SubmitBtn";
+import ty from "../assets/illustration-thank-you.svg";
+import star from "../assets/icon-star.svg";
+
+const Rating = ({ title, content, btnsLength }) => {
+  const [rating, setRating] = useState(0);
+  const [submitted, setSubmitted] = useState(false);
+
+  const ratingBtns = Array.from({ length: btnsLength }, (_, i) => i + 1);
+
+  const handleSubmit = () => {
+    if (rating > 0) {
+      setSubmitted(true);
+    }
+  };
+  return (
+    <div className="rating-ui">
+      {submitted && (
+        <div>
+          <img src={ty}></img>
+          {rating > 0 && (
+            <p className="feedback">
+              You selected {rating} out of {btnsLength}
+            </p>
+          )}
+          <div className="ty-msg">
+            <div className="heading">Thank you!</div>
+            <div>
+              {" "}
+              We appreciate you taking the time to give a rating. If you ever
+              need more support, don’t hesitate to get in touch!
+            </div>
+          </div>
+        </div>
+      )}
+
+      {!submitted && (
+        <div>
+          <div className="rating-btn">
+            <img src={star}></img>
+          </div>
+          <div className="heading">{title}</div>
+          <div>{content}</div>
+          <div className="btns-wrapper">
+            {ratingBtns.map((btn) => (
+              <RatingBtn
+                key={btn}
+                btn={btn}
+                rating={rating}
+                ratingClick={setRating}
+              />
+            ))}
+          </div>
+          <SubmitBtn onClick={handleSubmit} />
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Rating;
