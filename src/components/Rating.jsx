@@ -57,7 +57,7 @@ const Rating = ({ title, content, btnsLength }) => {
               />
             ))}
           </div>
-          <SubmitBtn onClick={handleSubmit} />
+          <SubmitBtn onClick={handleSubmit} disabled = {rating === 0}/>
         </div>
       )}
     </div>
