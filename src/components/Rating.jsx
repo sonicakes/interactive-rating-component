@@ -7,8 +7,13 @@ import star from "../assets/icon-star.svg";
 const Rating = ({ title, content, btnsLength }) => {
   const [rating, setRating] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [selected, setSelected] = useState(null);
 
   const ratingBtns = Array.from({ length: btnsLength }, (_, i) => i + 1);
+  const handleClick = (btn, ind) => {
+    setRating(btn);
+    setSelected(ind);
+  };
 
   const handleSubmit = () => {
     if (rating > 0) {
@@ -28,7 +33,6 @@ const Rating = ({ title, content, btnsLength }) => {
           <div className="ty-msg">
             <div className="heading">Thank you!</div>
             <div>
-              {" "}
               We appreciate you taking the time to give a rating. If you ever
               need more support, don’t hesitate to get in touch!
             </div>
@@ -44,12 +48,13 @@ const Rating = ({ title, content, btnsLength }) => {
           <div className="heading">{title}</div>
           <div>{content}</div>
           <div className="btns-wrapper">
-            {ratingBtns.map((btn) => (
+            {ratingBtns.map((btn, index) => (
               <RatingBtn
                 key={btn}
                 btn={btn}
-                rating={rating}
-                ratingClick={setRating}
+                index={index}
+                selected={selected}
+                ratingClick={(btn) => handleClick(btn, index)}
               />
             ))}
           </div>

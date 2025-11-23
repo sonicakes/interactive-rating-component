@@ -45,7 +45,7 @@ body {
 }
 
 .btns-wrapper {
-  --btn-size: 0.8rem;
+  --btn-size: 1rem;
   
   display: flex;
   justify-content: space-between;
@@ -63,6 +63,10 @@ button {
   color: var(--grey-950);
   font-weight: 800;
   cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--white);
 }
 
 .feedback {
@@ -85,7 +89,13 @@ button {
   font-weight: 700;
 }
 
+.rating-btn.active {
+  background-color: var(--white);
+  color: var(--grey-950);
+}
+
 .rating-btn:focus,
-.rating-btn.is-active {
- /* todo */
+.rating-btn:hover {
+  background-color: var(--primary-orange);
+  color: var(--grey-950);
 }
