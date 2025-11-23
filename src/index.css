@@ -1,3 +1,9 @@
+
+/* Remove default margin */
+* {
+  margin: 0;
+}
+
 :root {
   --primary-orange: hsl(25, 97%, 53%);
   --white: hsl(0, 100%, 100%);
@@ -33,15 +39,20 @@ body {
   border-radius: 25px;
   justify-content: center;
   align-items: center;
-  padding: 1.5rem;
+  padding: 1.8rem;
+}
+
+.rating-ui .feedback-ui {
+  text-align: center;
 }
 
 .heading {
   color: var(--white);
   font-size: var(--heading-text);
-  letter-spacing: 0.05rem;
-  padding-bottom: 0.8rem;
+  letter-spacing: 0.02rem;
+  padding-bottom: 1rem;
   padding-top: 2rem;
+  font-weight: 700;
 }
 
 .btns-wrapper {
@@ -49,7 +60,7 @@ body {
   
   display: flex;
   justify-content: space-between;
-  padding: 1.2rem 0;
+  padding: 1.8rem 0;
 }
 
 button {
@@ -57,12 +68,13 @@ button {
   border: none;
   border-radius: 50px;
   text-transform: uppercase;
-  letter-spacing: 0.1rem;
+  letter-spacing: 0.15rem;
   width: 100%;
-  padding: 0.5rem;
+  padding: 0.8rem 0.5rem;
   color: var(--grey-950);
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
+  font-size: 1rem;
 }
 
 button:hover {
@@ -70,23 +82,32 @@ button:hover {
 }
 
 .feedback {
-  background-color: var(--grey-900);
-  color: var(--primary-orange)
+  background-color: var(--grey-800);
+  color: var(--primary-orange);
+  padding: 0.5rem 1rem;
+  display: inline-block;
+  border-radius: 50px;
+  line-height: 0.8rem;
+  font-size: 0.8rem;
 }
 
 .rating-btn {
   font-size: var(--btn-size);
-  color: var(--white);
+  color: var(--grey-500);
   background: var(--grey-800);
   border-radius: 9999px;
-  cursor: pointer;
-  padding: 0.5rem;
+  padding: 0.8rem;
   height: 1.5rem;
   width: 1.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
   font-weight: 700;
+  cursor: pointer;
+}
+
+.logo {
+  cursor: default;
 }
 
 .rating-btn.active {
@@ -95,7 +116,7 @@ button:hover {
 }
 
 .rating-btn:focus,
-.rating-btn:hover {
+.rating-btn:hover:not(.logo) {
   background-color: var(--primary-orange);
   color: var(--grey-950);
 }

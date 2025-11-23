@@ -1,6 +1,7 @@
 import { useState } from "react";
 import RatingBtn from "./RatingBtn";
 import SubmitBtn from "./SubmitBtn";
+import Feedback from "./Feedback";
 import ty from "../assets/illustration-thank-you.svg";
 import star from "../assets/icon-star.svg";
 
@@ -23,12 +24,10 @@ const Rating = ({ title, content, btnsLength }) => {
   return (
     <div className="rating-ui">
       {submitted && (
-        <div>
+        <div className="feedback-ui">
           <img src={ty}></img>
           {rating > 0 && (
-            <p className="feedback">
-              You selected {rating} out of {btnsLength}
-            </p>
+         <Feedback rating={rating} btnsLength={btnsLength}/>
           )}
           <div className="ty-msg">
             <div className="heading">Thank you!</div>
@@ -42,7 +41,7 @@ const Rating = ({ title, content, btnsLength }) => {
 
       {!submitted && (
         <div>
-          <div className="rating-btn">
+          <div className="rating-btn logo">
             <img src={star}></img>
           </div>
           <div className="heading">{title}</div>
