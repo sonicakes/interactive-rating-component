@@ -12,6 +12,8 @@ This is a solution to the [Interactive rating component challenge on Frontend Me
   - [What I learned](#what-i-learned)
   - [Continued development](#continued-development)
 
+## Live links
+[Interactive rating component](https://rating-cakes-component.netlify.app/)
 
 ## Overview
 
@@ -39,20 +41,6 @@ Users should be able to:
 ### What I learned
 
 Used this opportunity to build a mini rating app similar to Brad Traversy's rating UI in the 1st section of udemy course: [Modern React From The Beginning](https://www.udemy.com/course/modern-react-from-the-beginning/?couponCode=CP251118G3). Used this to practice the concepts we learned: React Fundamentals - State, hooks, events, props & more. Features-wise, I pretty much stuck to assignment requirements except adding a 'disabled' state for btn when no rating is selected.
-
-```html
-<h1>Some HTML code I'm proud of</h1>
-```
-```css
-.proud-of-this-css {
-  color: papayawhip;
-}
-```
-```js
-const proudOfThisFunc = () => {
-  console.log('🎉')
-}
-```
 
 ### Continued development
 
